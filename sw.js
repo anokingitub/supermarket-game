@@ -1,5 +1,5 @@
 // hors connexion : la page est redemandée à chaque lancement, la copie locale sert si le réseau manque
-const C = 'sg-08a960ad88', A = ["index.html", "three.min.js", "fredoka.css", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fredoka-latin-400-normal.woff2", "fredoka-latin-500-normal.woff2", "fredoka-latin-600-normal.woff2", "fredoka-latin-700-normal.woff2"];
+const C = 'sg-4e60df8336', A = ["index.html", "three.min.js", "fredoka.css", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fredoka-latin-400-normal.woff2", "fredoka-latin-500-normal.woff2", "fredoka-latin-600-normal.woff2", "fredoka-latin-700-normal.woff2"];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(A)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('sg-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
